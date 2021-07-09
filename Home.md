@@ -1,11 +1,11 @@
 # Q&A
 
-* **Question:** When I try to connect to database, I got this error in the error log:
+**Question:** When I try to connect to database, I got this error in the error log:
 
-`Connection to database failed: could not connect to server: No such file or directory`
-`> Is the server running locally and accepting`
-`> connections on Unix domain socket "/var/run/postgresql/.s.PGSQL.5432"?`
-`- Operation not permitted`
+`Connection to database failed: could not connect to server: No such file or directory
+> Is the server running locally and accepting
+> connections on Unix domain socket "/var/run/postgresql/.s.PGSQL.5432"?
+- Operation not permitted`
 
 Postgresql server is running, listens on the good port. I can connect with the same parameters without problem with psql.
 
