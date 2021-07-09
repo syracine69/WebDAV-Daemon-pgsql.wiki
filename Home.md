@@ -1,14 +1,15 @@
 # Q&A
 
-* When I try to connect to database, I got this error in the error log: 
-`Connection to database failed: could not connect to server: No such file or directory
-> Is the server running locally and accepting
-> connections on Unix domain socket "/var/run/postgresql/.s.PGSQL.5432"?
-- Operation not permitted`
+* **Question:** When I try to connect to database, I got this error in the error log:
 
-Postgresql server is running, listen on the port. I can connect with the same parameters without problem with psql.
+`Connection to database failed: could not connect to server: No such file or directory`
+`> Is the server running locally and accepting`
+`> connections on Unix domain socket "/var/run/postgresql/.s.PGSQL.5432"?`
+`- Operation not permitted`
 
-Answer: Default socket path of libpq library and Postgresql client commands are different. The libpq library indicates you that is waiting a socket on the path, here, /var/run/postgresql/.s.PGSQL.5432 . To find the path of your Postgresql server, type
+Postgresql server is running, listens on the good port. I can connect with the same parameters without problem with psql.
+
+**Answer:** Default socket path of libpq library and Postgresql client commands are different. The libpq library indicates you that is waiting a socket on the path, here, /var/run/postgresql/.s.PGSQL.5432 . To find the path of your Postgresql server, type
 
 `$ find / -name postgresql.conf
 > /etc/postgresql/9.6/main/postgresql.conf
@@ -25,7 +26,8 @@ Then check what you have in this directory:
 > srwxrwxrwx  1 postgres postgres    0 Jul  8 23:26 .s.PGSQL.5433
 > -rw-------  1 postgres postgres   71 Jul  8 23:26 .s.PGSQL.5433.lock`
 
-My server is listen on port 2000. Then my server socket is .s.PGSQL.5433. Make a symbolic link between this socket and the socket path of the libpq library:
+My server is listen on port 5433. Then my server socket is .s.PGSQL.5433. Make a symbolic link between this socket and the socket path of the libpq library:
+
 `$ ln -s /var/run/postgresql/.s.PGSQL.5433 /var/run/postgresql/.s.PGSQL.5432`
 
 
