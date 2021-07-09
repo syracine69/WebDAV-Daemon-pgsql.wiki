@@ -30,4 +30,6 @@ My server is listen on port 5433. Then my server socket is .s.PGSQL.5433. Make a
 
 `$ ln -s /var/run/postgresql/.s.PGSQL.5433 /var/run/postgresql/.s.PGSQL.5432`
 
+Thank to this article on [Stack Overflow](https://stackoverflow.com/questions/5500332/cant-connect-the-postgresql-with-psycopg2) who pointed me out on the right direction.
+
 
