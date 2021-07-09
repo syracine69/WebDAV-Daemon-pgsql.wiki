@@ -9,7 +9,7 @@
 > - Operation not permitted
 ```
 
-Postgresql server is running, listens on the good port. I can connect with the same parameters without problem with psql.
+Postgresql server is running, listens on the right port. I can connect with the same parameters without problem with psql.
 
 **Answer:** Default socket path of libpq library and Postgresql client commands are different. The libpq library indicates you that is waiting a socket on the path, here, /var/run/postgresql/.s.PGSQL.5432 . To find the path of your Postgresql server, type
 
